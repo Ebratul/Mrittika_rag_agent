@@ -49,6 +49,10 @@ SETTINGS_ENCRYPTION_KEY=<openssl rand -hex 32>
 With Docker: `docker build -t mrittika-rag-agent .` and `docker run --env-file .env -p 127.0.0.1:8000:8000
 mrittika-rag-agent`. Keep the port private; only the backend should reach it.
 
+On Vercel: import the repository and set `AGENT_TOKEN` and `BACKEND_API_URL` (the public `https://…/api/v1` address of
+the backend; `localhost` does not work there). The entrypoint is in `pyproject.toml`. Every push to `main` is deployed.
+In the backend set `CHATBOT_AGENT_URL` to the project's production address.
+
 | Variable              | Default                        | Purpose                                     |
 | --------------------- | ------------------------------ | ------------------------------------------- |
 | `AGENT_TOKEN`         | required                       | Secret shared with the backend, 32+ characters |
@@ -81,3 +85,4 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pyt
 | `models.py`  | Chat model, embeddings, vector index, LangSmith           |
 | `prompts.py` | The two prompts                                           |
 | `app.py`     | HTTP endpoints                                            |
+| `asgi.py`    | The app object Vercel imports                             |
